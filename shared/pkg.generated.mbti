@@ -1,0 +1,105 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ticky/ticky_shared"
+
+import {
+  "moonbit-community/proton_contract",
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub let create_todo : @proton_contract.Command[CreateTodoRequest, MutationReply]
+
+pub let delete_todo : @proton_contract.Command[DeleteTodoRequest, MutationReply]
+
+pub let list_todos : @proton_contract.Command[ListTodosRequest, TodoSnapshot]
+
+pub let set_todo_completed : @proton_contract.Command[SetTodoCompletedRequest, MutationReply]
+
+pub let todos_changed : @proton_contract.Event[TodosChanged]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct CreateTodoRequest {
+  title : String
+}
+pub fn CreateTodoRequest::equal(Self, Self) -> Bool
+pub fn CreateTodoRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn CreateTodoRequest::not_equal(Self, Self) -> Bool
+pub fn CreateTodoRequest::to_json(Self) -> @json.Json
+pub fn CreateTodoRequest::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct DeleteTodoRequest {
+  id : Int32
+}
+pub fn DeleteTodoRequest::equal(Self, Self) -> Bool
+pub fn DeleteTodoRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn DeleteTodoRequest::not_equal(Self, Self) -> Bool
+pub fn DeleteTodoRequest::to_json(Self) -> @json.Json
+pub fn DeleteTodoRequest::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @json.FromJson, @json.ToJson)
+pub(all) struct ListTodosRequest {
+  query : String
+}
+pub fn ListTodosRequest::equal(Self, Self) -> Bool
+pub fn ListTodosRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn ListTodosRequest::not_equal(Self, Self) -> Bool
+pub fn ListTodosRequest::to_json(Self) -> @json.Json
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) enum MutationReply {
+  Changed(version~ : Int32)
+  InvalidTitle
+  MissingTodo
+}
+pub fn MutationReply::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn MutationReply::to_json(Self) -> @json.Json
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct SetTodoCompletedRequest {
+  id : Int32
+  completed : Bool
+}
+pub fn SetTodoCompletedRequest::equal(Self, Self) -> Bool
+pub fn SetTodoCompletedRequest::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn SetTodoCompletedRequest::not_equal(Self, Self) -> Bool
+pub fn SetTodoCompletedRequest::to_json(Self) -> @json.Json
+pub fn SetTodoCompletedRequest::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct TodoItem {
+  id : Int32
+  title : String
+  completed : Bool
+}
+pub fn TodoItem::equal(Self, Self) -> Bool
+pub fn TodoItem::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn TodoItem::not_equal(Self, Self) -> Bool
+pub fn TodoItem::to_json(Self) -> @json.Json
+pub fn TodoItem::to_repr(Self) -> @debug.Repr
+
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
+pub(all) struct TodoSnapshot {
+  version : Int32
+  todos : Array[TodoItem]
+}
+pub fn TodoSnapshot::equal(Self, Self) -> Bool
+pub fn TodoSnapshot::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn TodoSnapshot::not_equal(Self, Self) -> Bool
+pub fn TodoSnapshot::to_json(Self) -> @json.Json
+pub fn TodoSnapshot::to_repr(Self) -> @debug.Repr
+
+#derive(@json.FromJson, @json.ToJson)
+pub(all) struct TodosChanged {
+  version : Int32
+}
+pub fn TodosChanged::from_json(@json.Json, @json.DecodeContext) -> Self raise @json.JsonDecodeError
+pub fn TodosChanged::to_json(Self) -> @json.Json
+
+// Type aliases
+
+// Traits

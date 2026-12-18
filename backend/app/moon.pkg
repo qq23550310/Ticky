@@ -1,0 +1,12 @@
+import {
+  "moonbit-community/proton",
+  "ticky/ticky_backend/todo",
+}
+
+supported_targets = "native"
+
+pkgtype(kind: "executable")
+
+options(
+  "allow-experimental-packages": true,
+)

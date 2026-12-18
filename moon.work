@@ -1,0 +1,6 @@
+members = [
+  "./shared",
+  "./core",
+  "./frontend",
+  "./backend",
+]

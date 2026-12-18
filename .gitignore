@@ -1,0 +1,28 @@
+.DS_Store
+Thumbs.db
+
+# MoonBit build outputs and local caches
+_build/
+.mooncakes/
+.moonagent/
+.pkg.generated.mbti
+*.mbti.bak
+
+# Frontend build output and dependencies
+node_modules/
+frontend/dist/
+dist/
+
+# Local runtime data / logs / databases
+*.db
+*.db-wal
+*.db-shm
+*.log
+.env
+.env.*
+
+# Editors and IDE
+.vscode/
+.idea/
+*.swp
+*.swo

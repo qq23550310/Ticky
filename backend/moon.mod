@@ -1,0 +1,20 @@
+name = "ticky/ticky_backend"
+
+version = "0.1.0"
+
+import {
+  "ticky/ticky_shared@0.1.0",
+  // Keep standalone async dependencies on the core/async compatibility bridge.
+  "moonbitlang/async@0.22.7",
+  "moonbit-community/proton@0.12.0",
+  "moonbit-community/proton_contract@0.12.0",
+}
+
+license = "Apache-2.0"
+
+description = "Proton backend for Proton App."
+
+options(
+  preferred_target: "native",
+  supported_targets: "+native",
+)

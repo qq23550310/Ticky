@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ticky/ticky_backend/todo"
+
+import {
+  "moonbit-community/proton",
+  "moonbit-community/proton/command",
+  "ticky/ticky_shared",
+}
+
+// Values
+
+// Errors
+
+// Types and methods
+pub struct Backend {
+  mut next_id : Int32
+  mut version : Int32
+  todos : Array[@ticky_shared.TodoItem]
+  listeners : Map[String, @proton.WindowEventEmitter]
+}
+pub fn Backend::Backend() -> Self
+pub fn Backend::attach(Self, @proton.WindowContext) -> String
+pub fn Backend::detach(Self, String) -> Unit
+pub fn Backend::register_commands(Self, @command.CommandRegistrar) -> Unit raise
+
+// Type aliases
+
+// Traits
